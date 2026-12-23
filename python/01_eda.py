@@ -1,0 +1,22 @@
+"""Load the bundled NCCTG lung cancer dataset and inspect it."""
+from lifelines.datasets import load_lung
+
+df = load_lung()
+print("Shape:", df.shape)
+print()
+print("Columns:", list(df.columns))
+print()
+print("Data types:")
+print(df.dtypes.to_string())
+print()
+print("First 5 rows:")
+print(df.head().to_string())
+print()
+print("Missing values per column:")
+print(df.isna().sum().to_string())
+print()
+print("Status value counts (event coding):")
+print(df["status"].value_counts().to_string())
+print()
+print("Numeric summary:")
+print(df.describe().to_string())
