@@ -1,5 +1,15 @@
 # Survival Analysis of Lung Cancer Patients — NCCTG Dataset
 
+## Executive summary 
+
+**Bottom line:** In lung cancer patients, women live longer than men even after accounting for age and baseline health — and physician-rated performance status is the strongest predictor of survival in the model.
+
+- **Question:** Do women and men with lung cancer live different lengths of time, once age and baseline health are taken into account?
+- **What we did:** We followed 226 lung cancer patients from a public registry dataset. We compared survival between women and men using Kaplan–Meier curves, then ran a Cox proportional hazards model to adjust for age, sex, and two measures of baseline performance status (ECOG and Karnofsky).
+- **What we found:** Women had about a 44% lower hazard of death than men (median survival 426 vs. 270 days). Each one-point worse physician-rated ECOG performance status raised the hazard by about 88%. Age and Karnofsky score did not add detectable information once sex and ECOG were accounted for — most likely because the sample is small and Karnofsky measures much the same thing as ECOG.
+- **What it means:** Any comparison of survival across groups (drug A vs drug B, exposed vs unexposed, subgroup vs subgroup) should adjust for sex and performance status. If one group happens to be more female or healthier at baseline, it will look better even if the treatment does nothing — so leaving these factors out mixes "treatment effect" with "who was in each group," and the comparison becomes misleading.
+- **Confidence and caveats:** This is observational registry data from a modest sample (226 patients), so the associations are not causal. The model assumes each factor's effect on survival is the same over the follow-up period; for Karnofsky that assumption looked borderline, which is worth noting but does not change the main findings.
+
 ## Business question
 What is the association between sex and overall survival in lung cancer patients, after adjusting for age and baseline performance status?
 
